@@ -1,0 +1,63 @@
+Home Assistant Clever Reimbursement
+
+Home Assistant integration for Clever reimbursement estimates.
+
+Purpose
+
+This integration exposes Clever reimbursement estimates as Home Assistant entities.
+
+The integration consumes data from the Clever Reimbursement Estimator API.
+
+Planned Features
+
+Sensors
+
+* Estimated reimbursement rate
+* Confidence level
+* Month progress
+* Last update
+
+Future Features
+
+* ROI entities from the platform API
+* Reimbursement tracking
+* Dashboard cards
+* Plan recommendations
+
+Design Principles
+
+This integration should remain lightweight.
+
+All reimbursement calculations are performed by:
+
+clever-reimbursement-estimator
+
+This repository should focus on:
+
+* Home Assistant entities
+* Config flows
+* Diagnostics
+* User experience
+
+Project Status
+
+Not yet implemented.
+
+Documentation
+
+Shared platform documentation lives in:
+
+EV-Plan-Advisor
+
+See:
+
+* EV-Plan-Advisor/PROJECT_CONTEXT.md
+* EV-Plan-Advisor/ARCHITECTURE.md
+* EV-Plan-Advisor/ROADMAP.md
+
+This repository may add Home Assistant-specific documentation later when the
+integration structure is implemented.
+
+Disclaimer
+
+This project is not affiliated with Clever.
