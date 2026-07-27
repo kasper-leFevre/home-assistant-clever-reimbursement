@@ -55,8 +55,12 @@ See:
 * EV-Plan-Advisor/ARCHITECTURE.md
 * EV-Plan-Advisor/ROADMAP.md
 
-This repository may add Home Assistant-specific documentation later when the
-integration structure is implemented.
+Home Assistant-specific documentation:
+
+* docs/DATAFLOW.md
+
+The data flow document defines the initial entity scope, source systems and
+repository boundary for the integration.
 
 Disclaimer
 
