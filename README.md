@@ -39,9 +39,50 @@ This repository should focus on:
 * Diagnostics
 * User experience
 
-Project Status
+Current Implementation
 
-Not yet implemented.
+Initial integration scaffold is implemented.
+
+The first version provides a config flow and rate-only sensors backed by the
+Clever Reimbursement Estimator API.
+
+Custom component domain:
+
+```text
+clever_reimbursement
+```
+
+Implemented entities:
+
+* Spot price component
+* Total excluding electricity tax refund
+* Total including electricity tax refund
+* Confidence
+* Included actual hours
+* Included forecast hours
+* Expected included hours
+* Coverage ratio
+* Last update
+
+Local kWh usage and personal reimbursement amount calculations are intentionally
+not part of the first implementation.
+
+Development Installation
+
+Copy or symlink this directory into a Home Assistant configuration directory:
+
+```text
+custom_components/clever_reimbursement
+```
+
+Restart Home Assistant, then add the integration from Settings -> Devices &
+services.
+
+The default API base URL is:
+
+```text
+https://clever-reimbursement-estimator.kasper-lefevre.workers.dev
+```
 
 Documentation
 

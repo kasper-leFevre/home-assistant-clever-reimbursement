@@ -1,0 +1,13 @@
+{
+  "domain": "clever_reimbursement",
+  "name": "Clever Reimbursement",
+  "codeowners": ["@kasper-leFevre"],
+  "config_flow": true,
+  "documentation": "https://github.com/kasper-leFevre/home-assistant-clever-reimbursement",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/kasper-leFevre/home-assistant-clever-reimbursement/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

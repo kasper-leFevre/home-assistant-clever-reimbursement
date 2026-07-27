@@ -1,0 +1,52 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Clever Reimbursement",
+        "description": "Connect to the Clever Reimbursement Estimator API.",
+        "data": {
+          "url": "Estimator API base URL"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to the estimator API.",
+      "invalid_response": "The estimator API returned an invalid response.",
+      "invalid_url": "Enter a valid HTTP or HTTPS URL."
+    },
+    "abort": {
+      "already_configured": "Clever Reimbursement is already configured."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "spot_price_component": {
+        "name": "Spot price component"
+      },
+      "total_excluding_electricity_tax_refund": {
+        "name": "Total excluding electricity tax refund"
+      },
+      "total_including_electricity_tax_refund": {
+        "name": "Total including electricity tax refund"
+      },
+      "confidence": {
+        "name": "Confidence"
+      },
+      "included_actual_hours": {
+        "name": "Included actual hours"
+      },
+      "included_forecast_hours": {
+        "name": "Included forecast hours"
+      },
+      "expected_included_hours": {
+        "name": "Expected included hours"
+      },
+      "coverage_ratio": {
+        "name": "Coverage ratio"
+      },
+      "last_update": {
+        "name": "Last update"
+      }
+    }
+  }
+}
