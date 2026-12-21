@@ -43,7 +43,7 @@ Current Implementation
 
 Initial integration scaffold is implemented.
 
-The first version provides a config flow and rate-only sensors backed by the
+The integration provides a config flow and rate-only sensors backed by the
 Clever Reimbursement Estimator API.
 
 Custom component domain:
@@ -63,6 +63,16 @@ Implemented entities:
 * Expected included hours
 * Coverage ratio
 * Last update
+* Energy surcharge (DKK/kWh)
+* Energy surcharge average spot price including VAT
+* Energy surcharge confidence and coverage ratio
+* Energy surcharge actual, forecast, missing and expected hours
+
+The surcharge sensors require the estimator's optional `energySurcharge`
+response object. Older Workers remain compatible: existing sensors work and
+the new sensors are unavailable until the Worker is upgraded. Coverage and
+confidence indicate input availability, not a statistically calibrated error bound.
+The official rate is only available from Clever after the month ends.
 
 Local kWh usage and personal reimbursement amount calculations are intentionally
 not part of the first implementation.

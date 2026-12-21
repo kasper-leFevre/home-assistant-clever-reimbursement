@@ -39,6 +39,8 @@ class CleverReimbursementSensorEntityDescription(SensorEntityDescription):
     """Describe a Clever Reimbursement sensor."""
 
     value_fn: Callable[[EstimateData], int | float | str | datetime | None]
+    requires_energy_surcharge: bool = False
+    requires_reimbursement: bool = False
 
 
 SENSOR_DESCRIPTIONS: tuple[CleverReimbursementSensorEntityDescription, ...] = (
@@ -48,7 +50,8 @@ SENSOR_DESCRIPTIONS: tuple[CleverReimbursementSensorEntityDescription, ...] = (
         native_unit_of_measurement=UNIT_DKK_PER_KWH,
         state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=4,
-        value_fn=lambda data: data.rate_breakdown.spot_price_dkk_per_kwh,
+        requires_reimbursement=True,
+        value_fn=lambda data: data.rate_breakdown.spot_price_dkk_per_kwh if data.rate_breakdown is not None else None,
     ),
     CleverReimbursementSensorEntityDescription(
         key="total_excluding_electricity_tax_refund",
@@ -56,7 +59,8 @@ SENSOR_DESCRIPTIONS: tuple[CleverReimbursementSensorEntityDescription, ...] = (
         native_unit_of_measurement=UNIT_DKK_PER_KWH,
         state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=4,
-        value_fn=lambda data: data.rate_breakdown.total_excluding_electricity_tax_refund_dkk_per_kwh,
+        requires_reimbursement=True,
+        value_fn=lambda data: data.rate_breakdown.total_excluding_electricity_tax_refund_dkk_per_kwh if data.rate_breakdown is not None else None,
     ),
     CleverReimbursementSensorEntityDescription(
         key="total_including_electricity_tax_refund",
@@ -64,7 +68,8 @@ SENSOR_DESCRIPTIONS: tuple[CleverReimbursementSensorEntityDescription, ...] = (
         native_unit_of_measurement=UNIT_DKK_PER_KWH,
         state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=4,
-        value_fn=lambda data: data.rate_breakdown.total_including_electricity_tax_refund_dkk_per_kwh,
+        requires_reimbursement=True,
+        value_fn=lambda data: data.rate_breakdown.total_including_electricity_tax_refund_dkk_per_kwh if data.rate_breakdown is not None else None,
     ),
     CleverReimbursementSensorEntityDescription(
         key="confidence",
@@ -104,6 +109,77 @@ SENSOR_DESCRIPTIONS: tuple[CleverReimbursementSensorEntityDescription, ...] = (
         state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=1,
         value_fn=lambda data: data.included_hours.coverage_ratio * 100,
+    ),
+    CleverReimbursementSensorEntityDescription(
+        key="energy_surcharge",
+        translation_key="energy_surcharge",
+        native_unit_of_measurement=UNIT_DKK_PER_KWH,
+        state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=4,
+        requires_energy_surcharge=True,
+        value_fn=lambda data: data.energy_surcharge.estimated_rate_dkk_per_kwh if data.energy_surcharge is not None else None,
+    ),
+    CleverReimbursementSensorEntityDescription(
+        key="energy_surcharge_average_spot_price",
+        translation_key="energy_surcharge_average_spot_price",
+        native_unit_of_measurement=UNIT_DKK_PER_KWH,
+        state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=4,
+        requires_energy_surcharge=True,
+        value_fn=lambda data: data.energy_surcharge.average_spot_price_including_vat_dkk_per_kwh if data.energy_surcharge is not None else None,
+    ),
+    CleverReimbursementSensorEntityDescription(
+        key="energy_surcharge_confidence",
+        translation_key="energy_surcharge_confidence",
+        device_class=SensorDeviceClass.ENUM,
+        options=["low", "medium", "high"],
+        requires_energy_surcharge=True,
+        value_fn=lambda data: data.energy_surcharge.confidence if data.energy_surcharge is not None else None,
+    ),
+    CleverReimbursementSensorEntityDescription(
+        key="energy_surcharge_coverage_ratio",
+        translation_key="energy_surcharge_coverage_ratio",
+        native_unit_of_measurement=PERCENTAGE,
+        state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=1,
+        requires_energy_surcharge=True,
+        value_fn=lambda data: data.energy_surcharge.hours.coverage_ratio * 100 if data.energy_surcharge is not None else None,
+    ),
+    CleverReimbursementSensorEntityDescription(
+        key="energy_surcharge_actual_hours",
+        translation_key="energy_surcharge_actual_hours",
+        native_unit_of_measurement=UNIT_HOURS,
+        state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=0,
+        requires_energy_surcharge=True,
+        value_fn=lambda data: data.energy_surcharge.hours.actual if data.energy_surcharge is not None else None,
+    ),
+    CleverReimbursementSensorEntityDescription(
+        key="energy_surcharge_forecast_hours",
+        translation_key="energy_surcharge_forecast_hours",
+        native_unit_of_measurement=UNIT_HOURS,
+        state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=0,
+        requires_energy_surcharge=True,
+        value_fn=lambda data: data.energy_surcharge.hours.forecast if data.energy_surcharge is not None else None,
+    ),
+    CleverReimbursementSensorEntityDescription(
+        key="energy_surcharge_missing_hours",
+        translation_key="energy_surcharge_missing_hours",
+        native_unit_of_measurement=UNIT_HOURS,
+        state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=0,
+        requires_energy_surcharge=True,
+        value_fn=lambda data: data.energy_surcharge.missing_hours if data.energy_surcharge is not None else None,
+    ),
+    CleverReimbursementSensorEntityDescription(
+        key="energy_surcharge_expected_hours",
+        translation_key="energy_surcharge_expected_hours",
+        native_unit_of_measurement=UNIT_HOURS,
+        state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=0,
+        requires_energy_surcharge=True,
+        value_fn=lambda data: data.energy_surcharge.hours.expected if data.energy_surcharge is not None else None,
     ),
     CleverReimbursementSensorEntityDescription(
         key="last_update",
@@ -155,6 +231,16 @@ class CleverReimbursementSensor(
         )
 
     @property
+    def available(self) -> bool:
+        """Keep older API versions compatible without publishing a false zero."""
+        data = self.coordinator.data
+        if not super().available or data is None:
+            return False
+        if self.entity_description.requires_reimbursement:
+            return data.rate_breakdown is not None
+        return not self.entity_description.requires_energy_surcharge or data.energy_surcharge is not None
+
+    @property
     def native_value(self) -> int | float | str | datetime | None:
         """Return the sensor state."""
         if self.coordinator.data is None:
@@ -170,9 +256,12 @@ class CleverReimbursementSensor(
         if data is None:
             return {}
 
-        return {
+        attributes = {
             ATTR_MONTH: data.month,
             ATTR_GENERATED_AT: data.generated_at.isoformat(),
             ATTR_ASSUMPTIONS: data.assumptions,
             ATTR_DATA_SOURCES: data.data_sources,
         }
+        if self.entity_description.requires_energy_surcharge and data.energy_surcharge is not None:
+            attributes["threshold_dkk_per_kwh"] = data.energy_surcharge.threshold_dkk_per_kwh
+        return attributes
