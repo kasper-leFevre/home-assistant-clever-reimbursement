@@ -77,6 +77,15 @@ The official rate is only available from Clever after the month ends.
 Local kWh usage and personal reimbursement amount calculations are intentionally
 not part of the first implementation.
 
+Home Assistant Marketplace
+--------------------------
+
+[Open Clever Reimbursement in Marketplace](https://my.home-assistant.io/redirect/marketplace_repository/?owner=kasper-leFevre&repository=home-assistant-clever-reimbursement&category=integration)
+
+If prompted, connect GitHub and add this repository as an integration.
+Install it, restart Home Assistant, then add Clever Reimbursement under
+Settings → Devices & services if it is not already configured.
+
 Development Installation
 
 Copy or symlink this directory into a Home Assistant configuration directory:
