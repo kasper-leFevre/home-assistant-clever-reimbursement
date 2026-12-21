@@ -47,6 +47,35 @@
       },
       "last_update": {
         "name": "Last update"
+      },
+      "energy_surcharge": {
+        "name": "Energy surcharge"
+      },
+      "energy_surcharge_average_spot_price": {
+        "name": "Energy surcharge average spot price including VAT"
+      },
+      "energy_surcharge_confidence": {
+        "name": "Energy surcharge confidence",
+        "state": {
+          "low": "Low",
+          "medium": "Medium",
+          "high": "High"
+        }
+      },
+      "energy_surcharge_coverage_ratio": {
+        "name": "Energy surcharge coverage ratio"
+      },
+      "energy_surcharge_actual_hours": {
+        "name": "Energy surcharge actual hours"
+      },
+      "energy_surcharge_forecast_hours": {
+        "name": "Energy surcharge forecast hours"
+      },
+      "energy_surcharge_missing_hours": {
+        "name": "Energy surcharge missing hours"
+      },
+      "energy_surcharge_expected_hours": {
+        "name": "Energy surcharge expected hours"
       }
     }
   }

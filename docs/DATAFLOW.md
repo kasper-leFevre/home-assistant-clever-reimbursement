@@ -33,6 +33,7 @@ The API provides:
 * Included actual and forecast hours
 * Calculation assumptions
 * Data source attribution
+* Optional national energy surcharge rate and its confidence/hour coverage
 
 ### Home Assistant Energy Data
 
@@ -67,6 +68,13 @@ Required entities:
 * Last update timestamp
 
 No user kWh sensor is required for version 1.
+
+Version 0.2 adds optional surcharge-rate sensors. The Worker calculates the
+surcharge; the integration only displays the result and supporting metrics.
+When the API does not provide a national surcharge estimate, these sensors
+are unavailable (not zero), while the original entities remain operational.
+Local cost calculations can multiply the rate by the total customer charging
+energy at home and on the Clever network, independently of reimbursement.
 
 ## Future Local Usage Scope
 
@@ -174,3 +182,13 @@ Those responsibilities remain in `clever-reimbursement-estimator`.
   rate sensors?
 * Should tariff/refund overrides live in Home Assistant options, estimator query
   parameters, or both?
+
+## Partial estimates and local tests
+
+If the API reports zero reimbursement hours and both rate fields are null,
+the three reimbursement price sensors are unavailable. National surcharge
+sensors can still update. Coverage must agree with the hour counts within
+the API's three-decimal rounding precision.
+
+Run `python -m unittest discover -s tests` with Python 3.12 and aiohttp.
+Sensor tests use stand-ins for Home Assistant classes.
